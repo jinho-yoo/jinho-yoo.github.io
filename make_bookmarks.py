@@ -4,7 +4,7 @@ import os
 from html.parser import HTMLParser
 
 INPUT_HTML = "bookmarks1.html"
-OUTPUT_HTML = "index.html"
+OUTPUT_HTML = "bookmarks2.html"
 
 
 class _BookmarkParser(HTMLParser):
@@ -194,6 +194,28 @@ def build_viewer_html(folders):
       margin: 0;
       font-size: 20px;
     }}
+    .header-right {{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }}
+    .home-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+    }}
+    .home-btn:hover {{
+      border-color: var(--accent);
+      color: var(--accent);
+    }}
     .count-text {{
       color: var(--muted);
       font-size: 13px;
@@ -254,7 +276,10 @@ def build_viewer_html(folders):
   <main>
     <div class="main-header">
       <h2 id="currentTitle" class="main-title">전체 북마크</h2>
-      <span id="itemCount" class="count-text"></span>
+      <div class="header-right">
+        <span id="itemCount" class="count-text"></span>
+        <a class="home-btn" href="index.html">&larr; 홈으로</a>
+      </div>
     </div>
     <div id="cardsGrid" class="grid"></div>
   </main>
