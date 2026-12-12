@@ -37,12 +37,49 @@
       margin-bottom: 20px;
       word-break: break-all;
     }
-    h2 {
+    .content h2 {
       font-size: 1.05rem;
       margin: 22px 0 10px 0;
       padding-bottom: 6px;
       border-bottom: 2px solid #24292f;
     }
+
+    /* details & summary 아코디언 스타일 */
+    details {
+      margin: 22px 0 10px 0;
+    }
+    summary {
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 4px 0 6px 0;
+      border-bottom: 2px solid #24292f;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:hover {
+      color: #0969da;
+    }
+    summary::after {
+      content: "▶";
+      font-size: 0.75rem;
+      color: #57606a;
+      transition: transform 0.2s ease;
+    }
+    details[open] summary::after {
+      transform: rotate(90deg);
+    }
+    details ul {
+      margin-top: 10px;
+    }
+
     ul {
       list-style: none;
       padding: 0;
@@ -85,6 +122,7 @@
       color: #334155;
     }
     .badge-gh { background: #dbeafe; color: #1d4ed8; }
+    .badge-drive { background: #fce7f3; color: #be185d; }
     .badge-bm { background: #fef3c7; color: #b45309; }
     .badge-local { background: #dcfce7; color: #15803d; }
     .memo-card {
@@ -112,68 +150,70 @@
     <h1>북마크 & 작업 허브</h1>
     <div class="site-url">접속 주소: https://jinho-yoo.github.io/</div>
 
-    <h2>🐙 GitHub 계정 (2개)</h2>
-    <ul>
-      <li onclick="showDesc('첫 번째 GitHub 계정 (jinho-yoo)입니다. 왼쪽은 계정/저장소, 오른쪽은 현재 북마크 허브 홈페이지로 연결됩니다.')">
-  <span class="badge badge-gh">GH-1</span>
-  <a href="https://github.com/jinho-yoo" target="_blank" rel="noopener noreferrer">나의 깃허브(jinho-yoo)</a>
-  <span style="margin: 0 6px; color: #94a3b8;">|</span>
-  <a href="https://jinho-yoo.github.io/" target="_blank" rel="noopener noreferrer">홈페이지 열기 🌐</a>
-</li>
-      <li onclick="showDesc('두 번째 GitHub 계정입니다. 왼쪽은 저장소(Repo), 오른쪽은 배포된 홈페이지로 연결됩니다.')">
-  <span class="badge badge-gh">GH-2</span>
-  <a href="https://github.com/DataVisualization2026-2/admin_main" target="_blank" rel="noopener noreferrer">DataVisualization (Repo)</a>
-  <span style="margin: 0 6px; color: #94a3b8;">|</span>
-  <a href="https://datavisualization2026-2.github.io/admin_main/" target="_blank" rel="noopener noreferrer">홈페이지 열기 🌐</a>
-</li>
-    </ul>
+    <details>
+      <summary>🐙 GitHub 계정 (2개)</summary>
+      <ul>
+        <li onclick="showDesc('첫 번째 GitHub 계정 (jinho-yoo)입니다. 왼쪽은 계정/저장소, 오른쪽은 현재 북마크 허브 홈페이지로 연결됩니다.')">
+          <span class="badge badge-gh">GH-1</span>
+          <a href="https://github.com/jinho-yoo" target="_blank" rel="noopener noreferrer">나의 깃허브(jinho-yoo)</a>
+          <span style="margin: 0 6px; color: #94a3b8;">|</span>
+          <a href="https://jinho-yoo.github.io/" target="_blank" rel="noopener noreferrer">홈페이지 열기 🌐</a>
+        </li>
+        <li onclick="showDesc('두 번째 GitHub 계정입니다. 왼쪽은 저장소(Repo), 오른쪽은 배포된 홈페이지로 연결됩니다.')">
+          <span class="badge badge-gh">GH-2</span>
+          <a href="https://github.com/DataVisualization2026-2/admin_main" target="_blank" rel="noopener noreferrer">DataVisualization (Repo)</a>
+          <span style="margin: 0 6px; color: #94a3b8;">|</span>
+          <a href="https://datavisualization2026-2.github.io/admin_main/" target="_blank" rel="noopener noreferrer">홈페이지 열기 🌐</a>
+        </li>
+      </ul>
+    </details>
 
+    <details>
+      <summary>☁️ Google 드라이브</summary>
+      <ul>
+        <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
+          <span class="badge badge-drive">yoo.jinho@gmail.com</span>
+          <a href="https://drive.google.com/drive/u/0/my-drive?authuser=yoo.jinho@gmail.com" target="_blank" rel="noopener noreferrer">구글드라이브</a>
+        </li>
+        <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
+          <span class="badge badge-drive">yoojh@bu.ac.kr</span>
+          <a href="https://drive.google.com/drive/u/2/my-drive" target="_blank" rel="noopener noreferrer">구글드라이브</a>
+        </li>
+        <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
+          <span class="badge badge-drive">nichedaniel1@gmail.com</span>
+          <a href="https://drive.google.com/drive/u/3/my-drive" target="_blank" rel="noopener noreferrer">구글드라이브</a>
+        </li>
+        <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
+          <span class="badge badge-drive">yoojinho.bs</span>
+          <a href="https://drive.google.com/drive/u/4/my-drive" target="_blank" rel="noopener noreferrer">구글드라이브</a>
+        </li>
+      </ul>
+    </details>
 
-    <!-- ▼▼▼ 바로 이 위치에 아래 코드를 추가하세요 ▼▼▼ -->
-    <h2>☁️ Google 드라이브</h2>
-    <ul>
-      <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
-        <span class="badge badge-drive">yoo.jinho@gmail.com</span>
-        <a href="https://drive.google.com/drive/u/0/my-drive?authuser=yoo.jinho@gmail.com" target="_blank" rel="noopener noreferrer"> 구글드라이브</a>
-      </li>
-      <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
-        <span class="badge badge-drive">yoojh@bu.ac.kr</span>
-        <a href="https://drive.google.com/drive/u/2/my-drive" target="_blank" rel="noopener noreferrer"> 구글드라이브</a>
-      </li>
-      <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
-        <span class="badge badge-drive">nichedaniel1@gmail.com</span>
-        <a href="https://drive.google.com/drive/u/3/my-drive" target="_blank" rel="noopener noreferrer"> 구글드라이브</a>
+    <details>
+      <summary>🔖 기존 북마크 모음</summary>
+      <ul>
+        <li onclick="showDesc('같은 저장소 루트에 있는 bookmarks2.html 파일로 연결됩니다. 기존에 내보낸 북마크 HTML 파일을 bookmarks2.html 이름으로 업로드하면 바로 열립니다.')">
+          <span class="badge badge-bm">BOOKMARK</span>
+          <!-- <a href="https://drive.google.com/file/d/10TTZL84S2iwDJKkvnVGGyltR_YCu_1jV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">기존 북마크 열기 (bookmarks2.html)</a> -->
+          <a href="./bookmarks2.html" target="_blank" rel="noopener noreferrer">기존 북마크 열기 (bookmarks2.html)</a>      
+        </li>
+      </ul>
+    </details>
 
-      </li>
-      <li onclick="showDesc('메인 구글 드라이브 내 드라이브 홈입니다.')">
-        <span class="badge badge-drive">yoojinho.bs</span>
-        <a href="https://drive.google.com/drive/u/4/my-drive" target="_blank" rel="noopener noreferrer"> 구글드라이브</a>
-      </li>
-    </ul>
-    <!-- ▲▲▲ 여기까지 추가 ▲▲▲ -->
-
-    <!-- 기존 코드 (유지) -->
-
-    <h2>🔖 기존 북마크 모음</h2>
-    <ul>
-      <li onclick="showDesc('같은 저장소 루트에 있는 bookmarks2.html 파일로 연결됩니다. 기존에 내보낸 북마크 HTML 파일을 bookmarks2.html 이름으로 업로드하면 바로 열립니다.')">
-        <span class="badge badge-bm">BOOKMARK</span>
-        <!a href="https://drive.google.com/file/d/10TTZL84S2iwDJKkvnVGGyltR_YCu_1jV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">기존 북마크 열기 (bookmarks2.html)</a> -->
-        <a href="./bookmarks2.html" target="_blank" rel="noopener noreferrer">기존 북마크 열기 (bookmarks2.html)</a>      
-      </li>
-    </ul>
-
-    <h2>📁 내 컴퓨터 디렉토리 (클릭 시 경로 복사)</h2>
-    <ul>
-      <li onclick="copyAndShow('C:\\Projects', '개발 및 프로젝트 작업 디렉토리입니다. 클릭 시 경로가 클립보드에 복사됩니다.')">
-        <span class="badge badge-local">LOCAL</span>
-        <span class="local-path">C:\Projects</span>
-      </li>
-      <li onclick="copyAndShow('/home/jinho', 'Linux / WSL 작업 홈 디렉토리입니다. 클릭 시 경로가 클립보드에 복사됩니다.')">
-        <span class="badge badge-local">LOCAL</span>
-        <span class="local-path">/home/jinho</span>
-      </li>
-    </ul>
+    <details>
+      <summary>📁 내 컴퓨터 디렉토리 (클릭 시 경로 복사)</summary>
+      <ul>
+        <li onclick="copyAndShow('C:\\Projects', '개발 및 프로젝트 작업 디렉토리입니다. 클릭 시 경로가 클립보드에 복사됩니다.')">
+          <span class="badge badge-local">LOCAL</span>
+          <span class="local-path">C:\Projects</span>
+        </li>
+        <li onclick="copyAndShow('/home/jinho', 'Linux / WSL 작업 홈 디렉토리입니다. 클릭 시 경로가 클립보드에 복사됩니다.')">
+          <span class="badge badge-local">LOCAL</span>
+          <span class="local-path">/home/jinho</span>
+        </li>
+      </ul>
+    </details>
   </div>
 
   <!-- 오른쪽: 직접 작성한 설명 표시 영역 -->
@@ -182,8 +222,8 @@
     <div class="memo-card">
       <p id="desc-box">
         왼쪽 목록에서 항목을 클릭하면 해당 링크나 폴더에 대한 설명이 이곳에 나타납니다.<br><br>
-        • <strong>bookmarks2.html</strong>: 저장소 루트(<code>jinho-yoo.github.io/bookmarks2.html</code>)에 파일을 추가하면 바로 연결됩니다.<br>
-        • <strong>로컬 디렉토리</strong>: 브라우저 보안 정책상 웹에서 직접 탐색기를 띄우지 못하므로, 클릭 시 경로가 복사되도록 구성했습니다.
+        - <strong>bookmarks2.html</strong>: 저장소 루트(<code>jinho-yoo.github.io/bookmarks2.html</code>)에 파일을 추가하면 바로 연결됩니다.<br>
+        - <strong>로컬 디렉토리</strong>: 브라우저 보안 정책상 웹에서 직접 탐색기를 띄우지 못하므로, 클릭 시 경로가 복사되도록 구성했습니다.
       </p>
     </div>
   </div>
